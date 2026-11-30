@@ -549,6 +549,15 @@ the second throws; macOS CI runs 40237571147 and 40238979889 of the same code
 failed one each. The maintainer confirmed the deviation on 2026-10-25: the key
 order belongs to protoCore's object model and is not changed.
 
+Nineteen more in the gate's directories are skipped for the same reason (listed
+in `skip_proto_eval.json`): each asserts the relative order of named string
+keys -- which getter `Object.entries` or `Object.create` runs first, the key
+list of a property descriptor, `length` before `name` on a built-in function
+-- so its verdict follows protoCore's attribute order rather than protoJS.
+protoCore 3.6.2 changed that order and flipped all nineteen against the
+baseline recorded with 3.6.0 (thirteen to failing, six to passing). Skipping
+them keeps the gate a check on protoJS, whatever order protoCore uses.
+
 ### Module error types and `instanceof`
 
 `x instanceof T` where `T` is an object a module defines outside JavaScript --

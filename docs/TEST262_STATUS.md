@@ -301,7 +301,11 @@ October 2026, when two runs of the same commit (CI runs 40237571147 and
 40238979889) failed `defineProperties/15.2.3.7-6-a-93-1` and `-93-3`
 respectively; those two tests are skipped in the gate since, with the reason
 in `skip_proto_eval.json` and the deviation entry in
-[API_REFERENCE.md](API_REFERENCE.md#property-enumeration-order). On Windows it
+[API_REFERENCE.md](API_REFERENCE.md#property-enumeration-order). Nineteen more
+Object, Reflect and Proxy tests that assert the order of named string keys
+joined them on 2026-11-30, when protoCore 3.6.2 changed its attribute order and
+flipped their verdicts on the scheduled build against protoCore master (13 to
+failing, 6 to passing); the gate baseline is now 3,746 passed of 3,854. On Windows it
 is not either -- most likely because
 Windows randomises where each OS allocation lands, so the relative order of
 protoCore's memory chunks changes per process (an inference; not traced) --
