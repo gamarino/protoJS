@@ -6,6 +6,17 @@ All notable changes to protoJS are documented in this file.
 
 ### Fixed
 
+- **The Test262 gate no longer depends on protoCore's attribute order.** The
+  scheduled build against protoCore master failed every day from 2026-11-25: protoCore
+  3.6.2 changed its (unspecified) attribute enumeration order, and 19 Object, Reflect
+  and Proxy tests that assert the relative order of named string keys changed verdict
+  (13 regressions, 6 improvements against the baseline recorded with 3.6.0). Their
+  verdict follows protoCore, not protoJS -- the documented deviation
+  ([API_REFERENCE.md](docs/API_REFERENCE.md#property-enumeration-order)) -- so they
+  join the two `defineProperties` tests already skipped for that reason
+  (`tests/test262/config/skip_proto_eval.json`). Baseline regenerated: 3,746 passed of
+  3,854, 108 expected failures; the remaining failure set is unchanged.
+
 - **Integer keys first in every own-key enumeration, whatever protoCore's attribute
   order.** `Object.keys` / `values` / `entries`, `for-in`, `JSON.stringify` and the
   `JSON.parse` reviver listed an ordinary object's integer keys in protoCore's attribute
